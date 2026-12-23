@@ -350,7 +350,9 @@ async function consume(slot){
 }
 
 /* ---------- Rendering ---------- */
-function renderNav(){
+function renderNav(){const AR_LANDS=["AE","BH","EG","IQ","JO","KW","LB","OM","PS","QA","SA","SY","YE"];
+if(lang==="ar"&&!AR_LANDS.includes(country)){lang="en";applyLang();}
+{const lb=$("#lbtn");if(lb)lb.style.display=AR_LANDS.includes(country)?"":"none";}
   const items=[["home","home","Home"],["my","myads","My Ads"],["post","post","Post Ad"],["plans","plans","Plans"]];
   if(isOwner)items.push(["admin","admin",pendingAds.length?`Admin (${pendingAds.length})`:"Admin"]);
   $("#nav").innerHTML=items.map(([v,i,t])=>`<a href="#${v}" ${v==="home"?`onclick="goHome(event)"`:""} class="${v===view?"on":""} ${v==="post"?"post":""}"><i><img src="${i}.png" alt=""></i>${T(t)}</a>`).join("");
